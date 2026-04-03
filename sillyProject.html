@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Silly Web 💖</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="cutecss.css">
+</head>
+<body>
+
+<div class="all">
+    <h1 id="h1">Hello ate alphy! 💕</h1>
+
+    <div class="cutegif">
+        <img id="gif" src="images/bunny-hi.gif" alt="cute" />
+    </div>
+
+    <p id="message">Do you love bonbon? 🥺💖</p>
+
+    <div class="buttons">
+        <button onclick="showLove()">Yes 💖</button>
+        <button id="noBtn" onmouseover="moveButton()">No 😝</button>
+    </div>
+</div>
+
+<script>
+let noCount = 0;
+
+// messages
+const messages = [
+    "Do you love bonbon? 🥺💖",
+    "Are you sureeee? 🥺",
+    "Really really sure? 😭",
+    "Please say yes na 😣💖",
+    "I'll cry na 🥹",
+    "Last chance... 😔💔",
+    "Ate alphy please say yes na to bonbon😔"
+];
+
+const noGifs = [
+    "images/bunnycry1.gif",
+    "images/bunnycry1.gif",
+    "images/bunnycry1.gif",
+    "images/bunnycry2.gif",
+    "images/bunnycry2.gif",
+    "images/bunnycry2.gif"
+];
+
+const yesGif = "images/bunnyhappy.gif";
+
+function showLove() {
+    document.getElementById("message").innerHTML = "YAYYY!! 💖🥺 I LOVE YOU SO MUCH ATE ALPHY!! 💕✨";
+    document.getElementById("gif").src = yesGif;
+    document.getElementById("h1").style.display= "none";
+    document.querySelector(".buttons").style.display = "none";
+}
+
+function moveButton() {
+    const btn = document.getElementById("noBtn");
+
+    const x = Math.random() * 200 - 100;
+    const y = Math.random() * 300 - 250;
+
+    btn.style.position = "relative";
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+
+    noCount++;
+    if (noCount < messages.length) {
+        document.getElementById("message").innerHTML = messages[noCount];
+    } else {
+        document.getElementById("message").innerHTML = "You can't escape, HUEHUE just say yes na!";
+    }
+
+    const gif = document.getElementById("gif");
+    const gifIndex = noCount % noGifs.length;
+    gif.src = noGifs[gifIndex];
+
+    const yesBtn = document.querySelector(".buttons button:first-child");
+    let currentSize = yesBtn.offsetWidth;
+    yesBtn.style.width = (currentSize + 10) + "px";
+}
+</script>
+
+</body>
+</html>
