@@ -18,7 +18,7 @@
 
     <div class="buttons">
         <button onclick="showLove()">Yes 💖</button>
-        <button id="noBtn" onmouseover="moveButton()">No 😝</button>
+        <button id="noBtn" onclick="moveButton()">No 😝</button>
     </div>
 </div>
 
@@ -57,10 +57,13 @@ function showLove() {
 function moveButton() {
     const btn = document.getElementById("noBtn");
 
-    const x = Math.random() * 200 - 100;
-    const y = Math.random() * 300 - 250;
+    const screenWidth = window.innerWidth;
+    const screenHeight = window.innerHeight;
 
-    btn.style.position = "relative";
+    const x = Math.random() * (screenWidth - btn.offsetWidth);
+    const y = Math.random() * (screenHeight - btn.offsetHeight - 200); // leave space for message
+
+    btn.style.position = "absolute";
     btn.style.left = x + "px";
     btn.style.top = y + "px";
 
